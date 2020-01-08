@@ -95,3 +95,29 @@ The report file will have a Basic Statistics table and various graphs and tables
 according to the relationship: 
 
 `Q(A) = −10log10(P (∼ A))`
+
+**Read Trimming**
+
+Read trimming can be done in a variety of different ways. Choose a method which best suits your data. Here we are giving examples of quality-based trimming.
+
+**Quality Based Trimming**
+
+Base call quality scores can also be used to dynamically determine the trim points for each read. A quality score threshold and minimum read length following trimming can be used to remove low quality data.
+
+Run the following command to quality trim your data
+
+1.`cd Desktop/NGS_Data_Analysis`
+
+2.`cutadapt -h`
+
+3.`cutadapt -q 33 -o SRR098401_trimmed.fastq SRR098401.fastq`
+
+(-q 33 indicates the input quality score are phred +33 encoded and -o Output file name)
+
+Run FastQC on the quality trimmed file and visulaise the quality score
+
+1.`fastqc -f SRR098401_trimmed.fastq`
+
+2.`firefox SRR098401_trimmed.html`
+
+The output should be like:
