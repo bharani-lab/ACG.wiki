@@ -36,3 +36,62 @@ Open your terminal
      `fastq-dump SRR098401 --split-files`
 
 (SRR098401 is SRA number and the command “--split-files” separates the read into two files R1 and R2)
+
+## Quality check
+
+**Key Learning Outcomes**
+
+After completing this practical the trainee should be able to:
+
+* Assess the overall quality of NGS sequence reads
+
+* Visualize the quality, and other associated matrices of reads to decide on filters and cutoffs for cleaning up data ready for downstream analysis
+
+* Clean up and pre-process the sequences data for further analysis
+
+**Resources**
+
+FastQC
+
+http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+
+Cutadapt 
+
+http://hannonlab.cshl.edu/fastx_toolkit/
+
+**Introduction**
+
+Going on a blind date with your read set? For a better understanding of the consequences please check the data quality!
+
+In this tutorial, we are focusing only on Illumina sequencing which uses ‘sequence by synthesis’ technology in a highly parallel fashion. Although Illumina high throughput sequencing provides highly accurate sequence data, several sequence artifacts, including base calling errors and small insertions/deletions, poor quality reads and primer/adapter contamination are quite common in the high throughput sequencing data, including substitution errors. The error rates can vary from 0.5-2.0% with errors mainly rising in frequency at the 3’ ends of reads.
+One way to investigate sequence data quality is to visualize the quality scores and other metrics in a compact manner to get an idea about the quality of a read data set. Read data sets can be improved by post processing in different ways like trimming off low quality bases, cleaning up any sequencing adapters and removing PCR duplicates. We can also look at other statistics such as, sequence length distribution, base composition, sequence complexity, presence of ambiguous bases etc. to assess the overall quality of the data set.
+Highly redundant coverage (>15X) of the genome can be used to correct sequencing errors in the reads before assembly and errors. Various k-mer based error correction methods exist but are beyond the scope of this tutorial.
+
+**Prepare the Environment**
+
+To investigate sequence data quality, we will demonstrate tools called FastQC and Cutadapt. FastQC will process and present the reports in a visual manner. Based on the results, the sequence data can be processed using the Cutadapt. We will use one data set in this practical, which can be found in the QC directory on your desktop.
+
+1. Open the terminal and go to your directory where the data are stored:
+
+   `cd Desktop/NGS_Data_Analysis`
+
+2. At any time, help can be displayed for FastQC with the following command:
+
+   `fastqc -h`
+
+**Quality Check and Visualization**
+
+1. Execute the following commands to check the quality of the raw reads
+
+   `fastqc -f fastq SRR098401.fastq`
+
+(FastQC generates the results in the form of zipped and unzipped directory for each input file)
+
+2. To view the FastQC report file of your reads you need to use any web browser suck as firefox etc.
+  
+   `firefox SRR098401_fastq.html `
+
+The report file will have a Basic Statistics table and various graphs and tables for different quality statistics.  E.g.: A Phred quality score (or Q-score) expresses an error probability. In particular, it serves as a convenient and compact way to communicate very small error probabilities. The probability that base A is wrong (P (∼ A)) is expressed by a quality score, Q(A), 
+according to the relationship: 
+
+`Q(A) = −10log10(P (∼ A))`
