@@ -183,3 +183,75 @@ SAM files are rather big and when dealing with a high volume of NGS data, storag
 Convert SAM to BAM using samtools view and store the output in the file bwa_alignment.bam. You have to instruct samtools view that the input is in SAM format (-S), the output should be in BAM format (-b) and the output to be stored in the file specified by the -o option:
 
 `samtools view -bSo bwa_alignment.bam bwa_alignment.sam`
+
+## Variant calling, Variant annotation, Variant prioritization and Visualization
+
+**Key Learning Outcomes**
+
+After completing this practical the trainee should be able to:
+
+•Perform the simple NGS data variant calling task against aligned data
+
+•Interpret and manipulate the disease-causing variant
+
+•Visualise the alignment and variants via a standard genome browser, e.g. IGV browser
+
+**Resources You’ll be Using**
+
+**strelka**
+
+https://github.com/Illumina/strelka
+
+**Wannovar**
+
+http://wannovar.wglab.org/
+
+**IGV**
+
+http://software.broadinstitute.org/software/igv/
+
+**Introduction **
+
+Now that we have our alignments sorted, we can quickly determine variation against the reference by scanning through them using a variant caller. There are many options, including samtools mpileup, platypus, and the GATK etc.
+
+In this tutorial, we'll keep things simple and use GATK. It has a number of advantages. However, the best reason to use it is that it's very easy to set up and run, and it produces a very well-annotated VCF output that is suitable for immediate downstream filtering.
+
+**Variant calls with strelka**
+
+Strelka is a fast and accurate small variant caller optimized for analysis of germline variation in small cohorts and somatic variation in tumor/normal sample pairs. The germline caller employs an efficient tiered haplotype model to improve accuracy and provide read-backed phasing, adaptively selecting between assembly and a faster alignment-based haplotyping approach at each variant locus. The germline caller also analyzes input sequencing data using a mixture-model indel error estimation method to improve robustness to indel noise. The somatic calling model improves on the original Strelka method for liquid and late-stage tumor analysis by accounting for possible tumor cell contamination in the normal sample. A final empirical variant re-scoring step using random forest models trained on various call quality features has been added to both callers to further improve precision.
+
+`Python configureStrelkaGermlineWorkflow.py --bam bwa_alignment.bam --reference Homo_sapiens_assembly19.fasta --runDir BWA_strelka`
+
+`python BWA_strelka /runWorkflow.py -m local -j 10`
+
+(--bam indicates the bam file ; --reference indicates the Reference file;  --runDir Indicated the run directory -j indicates the total number of CPU cores -m indicated the cluster node)
+
+**Annotation of variants**
+
+ANNOVAR is a rapid, efficient tool to annotate functional consequences of genetic variation from high-throughput sequencing data. wANNOVAR provides easy and intuitive web-based access to the most popular functionalities of the ANNOVAR software.
+
+Upload your final vcf file (Gatk_variant.vcf) in wANNOVAR for finding the functional sites of your variants. The output file will be in the form of .csv.
+
+**Phenolyzer**
+
+Phenolyzer stands for Phenotype Based Gene Analyzer, a tool focusing on discovering genes based on user-specific disease/phenotype terms.
+
+**Variant prioritization**
+
+After getting the output file from the wANNOVAR the variants are the prioritized based on different strategy such as.
+
+1.Variants which are present in the functional site are alone kept for example Exonic region splice site is kept.
+
+2.Non-synonymous, frameshift mutation, stop gain and stop-loss mutation are alone further filtered
+
+3.Allelic frequency should be lesser than 0.01 are filtered in 1000 genome and ExAC data base
+
+4.Among the 3 (polyphen, sift and mutpred) any two program should predict the amino acid substation should be deleterious.
+
+5.CADD score should be greater than 10
+
+6.Grepp score should be greater than 2.5
+
+7.Pheolyzer score
+
+Based on this filtering method you can able to identify the mutation in NMNAT1 in chromosome in 1 can be detected to be deleterious mutation based on the (Falk et al 2012)
