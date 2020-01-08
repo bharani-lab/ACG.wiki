@@ -121,3 +121,65 @@ Run FastQC on the quality trimmed file and visulaise the quality score
 2.`firefox SRR098401_trimmed.html`
 
 The output should be like:
+
+## Read Alignment and preprocessing
+
+**Key Learning Outcomes**
+
+After completing this practical the trainee should be able to:
+
+•Perform the simple NGS data alignment task against one interested reference data
+
+•Interpret and manipulate the mapping output using SAMtools
+
+**Resources You’ll be Using**
+
+**BWA**
+
+http://bio-bwa.sourceforge.net/
+
+**Samtools**
+
+http://samtools.sourceforge.net/
+
+**Introduction**
+
+The goal of this hands-on session is to perform an unspliced alignment for a small subset of raw reads. We will align raw sequencing data to the mouse genome using Bowtie and then we will manipulate the SAM output in order to visualize the alignment on the IGV browser.
+
+**Prepare the Environment**
+
+Open the Terminal.
+
+1.First, go to the right folder, where the data are stored
+
+`cd Desktop/NGS_Data_Analysis`
+
+> The trimmed raw reads can be used for alignments and further steps
+
+**Alignment**
+
+You already know that there are a number of competing tools for short read alignment, each with its own set of strengths, weaknesses, and caveats. Here we will try BWA, a widely used ultrafast, memory efficient short read aligner.
+
+1.BWA has a number of parameters in order to perform the alignment. To view them all type
+
+`BWA --help`
+
+(BWA uses indexed genome for the alignment in order to keep its memory footprint small. For this we need the whole human genome in FASTA format. This can be retrieved from ncbi ftp site)
+
+2. The indexed fasta file is generated using the command
+
+`bwa index Homo_sapiens_assembly19.fasta`
+
+Now the genome is indexed, we can move on to the actual alignment. The first argument for BWA is the base name of the index for the genome to be searched; in our case this is Homo_sapiens_assembly. We also want to make sure that the output is in SAM format using .sam at the end of the output file name parameter. The last argument is the name of the FASTQ file (SRR098401_trimmed).
+
+`bwa mem Homo_sapiens_assembly19.fasta SRR098401_r1.fq SRR098401_r2.fq > bwa_alignment.sam`
+
+(The above command results the alignment in SAM format and stores them in the file bwa_alignment.sam)
+
+**Manipulate SAM output**
+
+SAM files are rather big and when dealing with a high volume of NGS data, storage space can become an issue. For that, we can convert SAM to BAM files (their binary equivalent that are not human readable) that occupy much less space.
+
+Convert SAM to BAM using samtools view and store the output in the file bwa_alignment.bam. You have to instruct samtools view that the input is in SAM format (-S), the output should be in BAM format (-b) and the output to be stored in the file specified by the -o option:
+
+`samtools view -bSo bwa_alignment.bam bwa_alignment.sam`
