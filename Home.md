@@ -210,7 +210,7 @@ http://wannovar.wglab.org/
 
 http://software.broadinstitute.org/software/igv/
 
-**Introduction **
+**Introduction**
 
 Now that we have our alignments sorted, we can quickly determine variation against the reference by scanning through them using a variant caller. There are many options, including samtools mpileup, platypus, and the GATK etc.
 
@@ -255,3 +255,29 @@ After getting the output file from the wANNOVAR the variants are the prioritized
 7.Pheolyzer score
 
 Based on this filtering method you can able to identify the mutation in NMNAT1 in chromosome in 1 can be detected to be deleterious mutation based on the (Falk et al 2012)
+
+**Visualize alignments and variants in IGV**
+
+IGV is a stand-alone genome browser. Please check their website (http://www.broadinstitute. org/igv/) for all the formats that IGV can display. For our visualization purposes we will use the BAM formats.
+
+When uploading a BAM file into the genome browser, the browser will look for the index of the BAM file in the same folder where the BAM files is. The index file should have the same name as the BAM file and the suffix .bai. Finally, to create the index of a BAM file you need to make sure that the file is sorted according to chromosomal coordinates.
+
+Sort alignments according to chromosomal position and store the result in the file with the prefix bwa_alignment.sorted:
+
+`samtools sort bwa_alignment.bam bwa_alignment.sorted`
+
+Index the sorted file.
+
+`samtools index bwa_alignment.sorted.bam`
+
+The indexing will create a file called bwa_alignment.sorted.bam.bai. Note that you don’t have to specify the name of the index file when running samtools index, it simply appends a .bai suffix to the input BAM file.
+
+Now we will load the data into the IGV browser for visualization. In order to launch IGV double click on the IGV icon on your Desktop. Ignore any warnings and when it opens you have to load the genome of interest. on the top left of your screen choose from the drop-down menu human hg19. Then in order to load the desire files go to:
+
+`File > Load from File`
+
+On the pop-up window navigate to 
+
+`Desktop > Desktop/NGS_Data_Analysis folder and select the file bwa_alignment.sorted.bam`
+
+In order to see the aligned reads and the detected variants from your BAM file, you need to zoom in to a specific region. For example, to look at the gene NMNAT1 in chromosome 1: 10032156- 10032156, type it in the search box. You can able to find a mutation G<A at the gene which is a disease-causing mutation.
