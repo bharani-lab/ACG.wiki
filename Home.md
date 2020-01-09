@@ -51,11 +51,11 @@ After completing this practical the trainee should be able to:
 
 **Resources**
 
-FastQC
+**FastQC**
 
 http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
 
-Cutadapt 
+**Cutadapt** 
 
 http://hannonlab.cshl.edu/fastx_toolkit/
 
