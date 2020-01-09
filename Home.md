@@ -258,7 +258,7 @@ Based on this filtering method you can able to identify the mutation in NMNAT1 i
 
 **Visualize alignments and variants in IGV**
 
-IGV is a stand-alone genome browser. Please check their website (http://www.broadinstitute. org/igv/) for all the formats that IGV can display. For our visualization purposes we will use the BAM formats.
+IGV is a stand-alone genome browser. Please check their website (http://www.broadinstitute.org/igv/) for all the formats that IGV can display. For our visualization purposes we will use the BAM formats.
 
 When uploading a BAM file into the genome browser, the browser will look for the index of the BAM file in the same folder where the BAM files is. The index file should have the same name as the BAM file and the suffix .bai. Finally, to create the index of a BAM file you need to make sure that the file is sorted according to chromosomal coordinates.
 
