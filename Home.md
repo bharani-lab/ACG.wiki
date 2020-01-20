@@ -123,7 +123,7 @@ Run FastQC on the quality trimmed file and visualize the quality score
 The output should be like:
 
 ## Data
-In this tutorial, we are going to use the in-house data set. the data set named as 
+In this tutorial, we are going to use the in-house data set sequenced using Miseq. The data set named as 
 
 **Sample set 1**
 1. L001_R1.fastq
@@ -132,8 +132,6 @@ In this tutorial, we are going to use the in-house data set. the data set named 
 **Sample set 2**
 1. S14_R1.fastq
 1. S14_R2.fastq
-
-They were sequenced using Miseq
 
 ## Read Alignment and preprocessing
 
