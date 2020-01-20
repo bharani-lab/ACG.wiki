@@ -16,7 +16,7 @@ https://www.ncbi.nlm.nih.gov/sra
 https://www.ncbi.nlm.nih.gov/sra/docs/toolkitsoft/
 
 ## Database - Introduction
-The Sequence Read Archive (SRA) stores raw sequence data from "next-generation" sequencing technologies including Illumina, 454, IonTorrent, Complete Genomics, PacBio and OxfordNanopores. In addition to raw sequence data, SRA now stores alignment information in the form of read placements on a reference sequence. The SRA is NIH's primary archive of high-throughput sequencing data and is part of the International Nucleotide Sequence Database Collaboration (INSDC) that includes at the NCBI Sequence Read Archive (SRA), the European Bioinformatics Institute (EBI), and the DNA Database of Japan (DDBJ). Data submitted to any of the three organizations are shared among them.
+The Sequence Read Archive (SRA) stores raw sequence data from "next-generation" sequencing technologies including Illumina, 454, IonTorrent, Complete Genomics, PacBio, and OxfordNanopores. In addition to raw sequence data, SRA now stores alignment information in the form of read placements on a reference sequence. The SRA is NIH's primary archive of high-throughput sequencing data and is part of the International Nucleotide Sequence Database Collaboration (INSDC) that includes at the NCBI Sequence Read Archive (SRA), the European Bioinformatics Institute (EBI), and the DNA Database of Japan (DDBJ). Data submitted to any of the three organizations are shared among them.
 
 **Retrieval of raw data from SRA**
 
@@ -63,8 +63,8 @@ http://hannonlab.cshl.edu/fastx_toolkit/
 
 Going on a blind date with your read set? For a better understanding of the consequences please check the data quality!
 
-In this tutorial, we are focusing only on Illumina sequencing which uses ‘sequence by synthesis’ technology in a highly parallel fashion. Although Illumina high throughput sequencing provides highly accurate sequence data, several sequence artifacts, including base calling errors and small insertions/deletions, poor quality reads and primer/adapter contamination are quite common in the high throughput sequencing data, including substitution errors. The error rates can vary from 0.5-2.0% with errors mainly rising in frequency at the 3’ ends of reads.
-One way to investigate sequence data quality is to visualize the quality scores and other metrics in a compact manner to get an idea about the quality of a read data set. Read data sets can be improved by post processing in different ways like trimming off low quality bases, cleaning up any sequencing adapters and removing PCR duplicates. We can also look at other statistics such as, sequence length distribution, base composition, sequence complexity, presence of ambiguous bases etc. to assess the overall quality of the data set.
+In this tutorial, we are focusing only on Illumina sequencing which uses ‘sequence by synthesis’ technology in a highly parallel fashion. Although Illumina high throughput sequencing provides highly accurate sequence data, several sequence artifacts, including base-calling errors and small insertions/deletions, poor quality reads and primer/adapter contamination are quite common in the high throughput sequencing data, including substitution errors. The error rates can vary from 0.5-2.0% with errors mainly rising in frequency at the 3’ ends of reads.
+One way to investigate sequence data quality is to visualize the quality scores and other metrics in a compact manner to get an idea about the quality of a read data set. Read data sets can be improved by post-processing in different ways like trimming off low quality bases, cleaning up any sequencing adapters and removing PCR duplicates. We can also look at other statistics such as, sequence length distribution, base composition, sequence complexity, presence of ambiguous bases etc. to assess the overall quality of the data set.
 Highly redundant coverage (>15X) of the genome can be used to correct sequencing errors in the reads before assembly and errors. Various k-mer based error correction methods exist but are beyond the scope of this tutorial.
 
 **Prepare the Environment**
@@ -85,7 +85,7 @@ To investigate sequence data quality, we will demonstrate tools called FastQC an
 
    `fastqc -f fastq SRR098401.fastq`
 
-(FastQC generates the results in the form of zipped and unzipped directory for each input file)
+(FastQC generates the results in the form of a zipped and unzipped directory for each input file)
 
 2. To view the FastQC report file of your reads you need to use any web browser suck as firefox etc.
   
@@ -98,11 +98,11 @@ according to the relationship:
 
 **Read Trimming**
 
-Read trimming can be done in a variety of different ways. Choose a method which best suits your data. Here we are giving examples of quality-based trimming.
+Read trimming can be done in a variety of different ways. Choose a method that best suits your data. Here we are giving examples of quality-based trimming.
 
 **Quality Based Trimming**
 
-Base call quality scores can also be used to dynamically determine the trim points for each read. A quality score threshold and minimum read length following trimming can be used to remove low quality data.
+Base call quality scores can also be used to dynamically determine the trim points for each read. A quality score threshold and minimum read length following trimming can be used to remove low-quality data.
 
 Run the following command to quality trim your data
 
@@ -114,7 +114,7 @@ Run the following command to quality trim your data
 
 (-q 33 indicates the input quality score are phred +33 encoded and -o Output file name)
 
-Run FastQC on the quality trimmed file and visulaise the quality score
+Run FastQC on the quality trimmed file and visualize the quality score
 
 1.`fastqc -f SRR098401_trimmed.fastq`
 
@@ -163,7 +163,7 @@ The goal of this hands-on session is to perform an unspliced alignment for a sma
 
 Open the Terminal.
 
-1.First, go to the right folder, where the data are stored
+1. First, go to the right folder, where the data are stored
 
 `cd Desktop/NGS_Data_Analysis`
 
@@ -171,13 +171,13 @@ Open the Terminal.
 
 **Alignment**
 
-You already know that there are a number of competing tools for short read alignment, each with its own set of strengths, weaknesses, and caveats. Here we will try BWA, a widely used ultrafast, memory efficient short read aligner.
+You already know that there are a number of competing tools for short read alignment, each with its own set of strengths, weaknesses, and caveats. Here we will try BWA, a widely used ultrafast, memory-efficient short read aligner.
 
 1.BWA has a number of parameters in order to perform the alignment. To view them all type
 
 `BWA --help`
 
-(BWA uses indexed genome for the alignment in order to keep its memory footprint small. For this we need the whole human genome in FASTA format. This can be retrieved from ncbi ftp site)
+(BWA uses indexed genome for the alignment in order to keep its memory footprint small. For this, we need the whole human genome in FASTA format. This can be retrieved from ncbi ftp site)
 
 2. The indexed fasta file is generated using the command
 
@@ -187,11 +187,11 @@ Now the genome is indexed, we can move on to the actual alignment. The first arg
 
 `bwa mem Homo_sapiens_assembly19.fasta L001_R1.fastq L002_R2.fastq > bwa_alignment.sam`
 
-(The above command results the alignment in SAM format and stores them in the file bwa_alignment.sam)
+(The above command results in the alignment in SAM format and stores them in the file bwa_alignment.sam)
 
 **Manipulate SAM output**
 
-SAM files are rather big and when dealing with a high volume of NGS data, storage space can become an issue. For that, we can convert SAM to BAM files (their binary equivalent that are not human readable) that occupy much less space.
+SAM files are rather big and when dealing with a high volume of NGS data, storage space can become an issue. For that, we can convert SAM to BAM files (their binary equivalent that is not human-readable) that occupy much less space.
 
 Convert SAM to BAM using samtools view and store the output in the file bwa_alignment.bam. You have to instruct samtools view that the input is in SAM format (-S), the output should be in BAM format (-b) and the output to be stored in the file specified by the -o option:
 
@@ -207,7 +207,7 @@ After completing this practical the trainee should be able to:
 
 •Interpret and manipulate the disease-causing variant
 
-•Visualise the alignment and variants via a standard genome browser, e.g. IGV browser
+•Visualize the alignment and variants via a standard genome browser, e.g. IGV browser
 
 **Resources You’ll be Using**
 
@@ -225,7 +225,7 @@ http://software.broadinstitute.org/software/igv/
 
 **Introduction**
 
-Now that we have our alignments sorted, we can quickly determine variation against the reference by scanning through them using a variant caller. There are many options, including samtools mpileup, platypus, and the Strelks etc.
+Now that we have our alignments sorted, we can quickly determine variation against the reference by scanning through them using a variant caller. There are many options, including samtools mpileup, platypus,Gatk and the Strelks etc.
 
 In this tutorial, we'll keep things simple and use Strelka. It has a number of advantages. However, the best reason to use it is that it's very easy to set up and run, and it produces a very well-annotated VCF output that is suitable for immediate downstream filtering.
 
@@ -241,7 +241,7 @@ Strelka is a fast and accurate small variant caller optimized for analysis of ge
 
 **Annotation of variants**
 
-ANNOVAR is a rapid, efficient tool to annotate functional consequences of genetic variation from high-throughput sequencing data. wANNOVAR provides easy and intuitive web-based access to the most popular functionalities of the ANNOVAR software.
+ANNOVAR is a rapid, efficient tool to annotate the functional consequences of genetic variation from high-throughput sequencing data. wANNOVAR provides easy and intuitive web-based access to the most popular functionalities of the ANNOVAR software.
 
 Upload your final vcf file (variants.vcf.gz) in wANNOVAR for finding the functional sites of your variants. The output file will be in the form of .csv.
 
@@ -251,19 +251,19 @@ Phenolyzer stands for Phenotype Based Gene Analyzer, a tool focusing on discover
 
 **Variant prioritization**
 
-After getting the output file from the wANNOVAR the variants are the prioritized based on different strategy such as.
+After getting the output file from the wANNOVAR the variants are prioritized based on different strategies such as.
 
-1.Variants which are present in the functional site are alone kept for example Exonic region splice site is kept.
+1. Variants that are present in the functional site are alone kept for example Exonic region splice site is kept.
 
-2.Non-synonymous, frameshift mutation, stop gain and stop-loss mutation are alone further filtered
+2. Non-synonymous, frameshift mutation, stop gain and stop-loss mutation are alone further filtered
 
-3.Allelic frequency should be lesser than 0.01 are filtered in 1000 genome and ExAC data base
+3. Allelic frequency should be lesser than 0.01 are filtered in 1000 genome and ExAC database
 
-4.Among the 3 (polyphen, sift and mutpred) any two program should predict the amino acid substation should be deleterious.
+4. Among the 3 (polyphen, sift and mutpred) any two program should predict the amino acid substation should be deleterious.
 
 5.CADD score should be greater than 10
 
-6.Grepp score should be greater than 2.5
+6. Gerp score should be greater than 2.5
 
 7.Pheolyzer score
 
@@ -271,9 +271,9 @@ Based on this filtering method you can able to identify the mutation in RB1 in c
 
 **Visualize alignments and variants in IGV**
 
-IGV is a stand-alone genome browser. Please check their website (http://www.broadinstitute.org/igv/) for all the formats that IGV can display. For our visualization purposes we will use the BAM formats.
+IGV is a stand-alone genome browser. Please check their website (http://www.broadinstitute.org/igv/) for all the formats that IGV can display. For our visualization purposes, we will use the BAM formats.
 
-When uploading a BAM file into the genome browser, the browser will look for the index of the BAM file in the same folder where the BAM files is. The index file should have the same name as the BAM file and the suffix .bai. Finally, to create the index of a BAM file you need to make sure that the file is sorted according to chromosomal coordinates.
+When uploading a BAM file into the genome browser, the browser will look for the index of the BAM file in the same folder where the BAM files are. The index file should have the same name as the BAM file and the suffix .bai. Finally, to create the index of a BAM file you need to make sure that the file is sorted according to chromosomal coordinates.
 
 Sort alignments according to chromosomal position and store the result in the file with the prefix bwa_alignment.sorted:
 
