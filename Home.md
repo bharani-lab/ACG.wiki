@@ -197,7 +197,7 @@ Convert SAM to BAM using samtools view and store the output in the file bwa_alig
 
 Sort alignments according to chromosomal position and store the result in the file with the prefix bwa_alignment.sorted:
 
-`samtools sort bwa_alignment.bam -0 bwa_alignment_sorted.bam`
+`samtools sort bwa_alignment.bam -o bwa_alignment_sorted.bam`
 
 Index the sorted file.
 
