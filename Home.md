@@ -122,6 +122,18 @@ Run FastQC on the quality trimmed file and visulaise the quality score
 
 The output should be like:
 
+## Data
+In this tutorial, we are going to use the in-house data set. the data set named as 
+
+**Sample set 1**
+1. L001_R1.fastq
+1. L001_R2.fastq
+
+**Sample set 2**
+1. S14_R1.fastq
+1. S14_R2.fastq
+
+
 ## Read Alignment and preprocessing
 
 **Key Learning Outcomes**
@@ -212,9 +224,9 @@ http://software.broadinstitute.org/software/igv/
 
 **Introduction**
 
-Now that we have our alignments sorted, we can quickly determine variation against the reference by scanning through them using a variant caller. There are many options, including samtools mpileup, platypus, and the GATK etc.
+Now that we have our alignments sorted, we can quickly determine variation against the reference by scanning through them using a variant caller. There are many options, including samtools mpileup, platypus, and the Strelks etc.
 
-In this tutorial, we'll keep things simple and use GATK. It has a number of advantages. However, the best reason to use it is that it's very easy to set up and run, and it produces a very well-annotated VCF output that is suitable for immediate downstream filtering.
+In this tutorial, we'll keep things simple and use Strelka. It has a number of advantages. However, the best reason to use it is that it's very easy to set up and run, and it produces a very well-annotated VCF output that is suitable for immediate downstream filtering.
 
 **Variant calls with strelka**
 
