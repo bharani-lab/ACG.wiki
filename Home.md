@@ -133,6 +133,7 @@ In this tutorial, we are going to use the in-house data set. the data set named 
 1. S14_R1.fastq
 1. S14_R2.fastq
 
+They were sequenced using Miseq
 
 ## Read Alignment and preprocessing
 
@@ -184,7 +185,7 @@ You already know that there are a number of competing tools for short read align
 
 Now the genome is indexed, we can move on to the actual alignment. The first argument for BWA is the base name of the index for the genome to be searched; in our case this is Homo_sapiens_assembly. We also want to make sure that the output is in SAM format using .sam at the end of the output file name parameter. The last argument is the name of the FASTQ file (SRR098401_trimmed).
 
-`bwa mem Homo_sapiens_assembly19.fasta SRR098401_r1.fq SRR098401_r2.fq > bwa_alignment.sam`
+`bwa mem Homo_sapiens_assembly19.fasta L001_R1.fastq L002_R2.fastq > bwa_alignment.sam`
 
 (The above command results the alignment in SAM format and stores them in the file bwa_alignment.sam)
 
@@ -242,7 +243,7 @@ Strelka is a fast and accurate small variant caller optimized for analysis of ge
 
 ANNOVAR is a rapid, efficient tool to annotate functional consequences of genetic variation from high-throughput sequencing data. wANNOVAR provides easy and intuitive web-based access to the most popular functionalities of the ANNOVAR software.
 
-Upload your final vcf file (Gatk_variant.vcf) in wANNOVAR for finding the functional sites of your variants. The output file will be in the form of .csv.
+Upload your final vcf file (variants.vcf.gz) in wANNOVAR for finding the functional sites of your variants. The output file will be in the form of .csv.
 
 **Phenolyzer**
 
@@ -266,7 +267,7 @@ After getting the output file from the wANNOVAR the variants are the prioritized
 
 7.Pheolyzer score
 
-Based on this filtering method you can able to identify the mutation in NMNAT1 in chromosome in 1 can be detected to be deleterious mutation based on the (Falk et al 2012)
+Based on this filtering method you can able to identify the mutation in RB1 in chromosome in 13 can be detected to be a deleterious mutation.
 
 **Visualize alignments and variants in IGV**
 
