@@ -201,20 +201,17 @@ SAM files are rather big and when dealing with a high volume of NGS data, storag
 
 Convert SAM to BAM using samtools view and store the output in the file bwa_alignment.bam. You have to instruct samtools view that the input is in SAM format (-S), the output should be in BAM format (-b) and the output to be stored in the file specified by the -o option:
 
-`samtools view -bS Output/bwa_alignment.sam -o Output/bwa_alignment.bam`
+`samtools view -bS bwa_alignment.sam -o bwa_alignment.bam`
 
 Sort alignments according to chromosomal position and store the result in the file with the prefix bwa_alignment.sorted:
 
-`samtools view -bS bwa_alignment.sam -o bwa_alignment.bam`
+`samtools sort bwa_alignment.bam -o bwa_alignment.sorted.bam`
 
 Index the sorted file.
 
-`samtools index bwa_alignment.bam -o bwa_alignment_sorted.bam`
-
-The indexing will create a file called bwa_alignment.sorted.bam.bai. Note that you don’t have to specify the name of the index file when running samtools index, it simply appends a .bai suffix to the input BAM file.
-
 `samtools index bwa_alignment.sorted.bam`
 
+The indexing will create a file called bwa_alignment.sorted.bam.bai. Note that you don’t have to specify the name of the index file when running samtools index, it simply appends a .bai suffix to the input BAM file.
 
 ## Variant calling, Annotation, Prioritization and Visualization
 
