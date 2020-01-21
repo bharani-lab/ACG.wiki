@@ -2,8 +2,10 @@
 
 **Key Learning Outcomes**
 
-After completing this practical the trainee should be able to:
-* Retrieval of Raw data from SRA
+After completing this practical, the trainee should be able to retrieve the raw data (FastQ files) from SRA database
+
+## Database - Introduction
+The Sequence Read Archive (SRA) stores raw sequence data from "next-generation" sequencing technologies including Illumina, 454, IonTorrent, Complete Genomics, PacBio, and OxfordNanopores. In addition to raw sequence data, SRA now stores alignment information in the form of read placements on a reference sequence. The SRA is NIH's primary archive of high-throughput sequencing data and is part of the International Nucleotide Sequence Database Collaboration (INSDC) that includes at the NCBI Sequence Read Archive (SRA), the European Bioinformatics Institute (EBI), and the DNA Database of Japan (DDBJ). Data submitted to any of the three organizations are shared among them.
 
 **Resources**
 
@@ -14,9 +16,6 @@ https://www.ncbi.nlm.nih.gov/sra
 **SRA_Toolkit**
 
 https://www.ncbi.nlm.nih.gov/sra/docs/toolkitsoft/
-
-## Database - Introduction
-The Sequence Read Archive (SRA) stores raw sequence data from "next-generation" sequencing technologies including Illumina, 454, IonTorrent, Complete Genomics, PacBio, and OxfordNanopores. In addition to raw sequence data, SRA now stores alignment information in the form of read placements on a reference sequence. The SRA is NIH's primary archive of high-throughput sequencing data and is part of the International Nucleotide Sequence Database Collaboration (INSDC) that includes at the NCBI Sequence Read Archive (SRA), the European Bioinformatics Institute (EBI), and the DNA Database of Japan (DDBJ). Data submitted to any of the three organizations are shared among them.
 
 **Retrieval of raw data from SRA**
 
@@ -41,13 +40,13 @@ Open your terminal
 
 **Key Learning Outcomes**
 
-After completing this practical the trainee should be able to:
+After completing this practical, the trainee should be able to:
 
 * Assess the overall quality of NGS sequence reads
 
-* Visualize the quality, and other associated matrices of reads to decide on filters and cutoffs for cleaning up data ready for downstream analysis
+* Visualize the quality and other associated matrices of reads 
 
-* Clean up and pre-process the sequences data for further analysis
+* to filter and trim adapter and poor quality bases in the reads based on the quality scores
 
 **Resources**
 
@@ -63,8 +62,10 @@ http://hannonlab.cshl.edu/fastx_toolkit/
 
 Going on a blind date with your read set? For a better understanding of the consequences please check the data quality!
 
-In this tutorial, we are focusing only on Illumina sequencing which uses ‘sequence by synthesis’ technology in a highly parallel fashion. Although Illumina high throughput sequencing provides highly accurate sequence data, several sequence artifacts, including base-calling errors and small insertions/deletions, poor quality reads and primer/adapter contamination are quite common in the high throughput sequencing data, including substitution errors. The error rates can vary from 0.5-2.0% with errors mainly rising in frequency at the 3’ ends of reads.
-One way to investigate sequence data quality is to visualize the quality scores and other metrics in a compact manner to get an idea about the quality of a read data set. Read data sets can be improved by post-processing in different ways like trimming off low quality bases, cleaning up any sequencing adapters and removing PCR duplicates. We can also look at other statistics such as, sequence length distribution, base composition, sequence complexity, presence of ambiguous bases etc. to assess the overall quality of the data set.
+All the methods in this tutorial are better applicable to Illumina data sets only. Although Illumina high throughput sequencing provides highly accurate sequence data, several sequence artifacts, including base-calling errors and small insertions/deletions, poor quality reads and a primer/adapter contamination, are quite common in the high throughput sequencing data, including substitution errors. The error rates can vary from 0.5-2.0% with errors mainly rising in frequency at the 3’ ends of reads.
+
+One way to investigate sequence data quality is to visualize the quality scores and other metrics in a compact manner to get an idea about the quality of a read data set. Read data sets can be improved by post processing in different ways like trimming off low-quality bases, cleaning up any sequencing adapters, and removing PCR duplicates. We can also look at other statistics such as, sequence length distribution, base composition, sequence complexity, presence of ambiguous bases etc. to assess the overall quality of the data set.
+
 Highly redundant coverage (>15X) of the genome can be used to correct sequencing errors in the reads before assembly and errors. Various k-mer based error correction methods exist but are beyond the scope of this tutorial.
 
 **Prepare the Environment**
@@ -122,8 +123,10 @@ Run FastQC on the quality trimmed file and visualize the quality score
 
 The output should be like:
 
+## Read Alignment and preprocessing
+
 ## Data
-In this tutorial, we are going to use the in-house data set sequenced using Miseq. The data set named as 
+In this tutorial, we are going to use the in-house data set as below.
 
 **Sample set 1**
 1. L001_R1.fastq
@@ -133,17 +136,17 @@ In this tutorial, we are going to use the in-house data set sequenced using Mise
 1. S14_R1.fastq
 1. S14_R2.fastq
 
-## Read Alignment and preprocessing
+The samples were sequenced using Miseq platform. The samples were retrieved from patients with Retinoblastoma. The user can try the step1 for both samples before Step3.
 
 **Key Learning Outcomes**
 
 After completing this practical the trainee should be able to:
 
-•Perform the simple NGS data alignment task against one interested reference data
+* Perform the read alignment task on anyone sample data set against a human reference genome
 
-•Interpret and manipulate the mapping output using SAMtools
+* Interpret and manipulate the mapping output using SAMtools
 
-**Resources You’ll be Using**
+**Resources**
 
 **BWA**
 
@@ -175,7 +178,7 @@ You already know that there are a number of competing tools for short read align
 
 `BWA --help`
 
-(BWA uses indexed genome for the alignment in order to keep its memory footprint small. For this, we need the whole human genome in FASTA format. This can be retrieved from ncbi ftp site)
+(BWA uses indexed genome for the alignment in order to keep its memory footprint small. For this, we need the whole human genome in FASTA format. This can be retrieved from ncbi ftp site (ftp://ftp.ncbi.nlm.nih.gov/sra/reports/Assembly/GRCh37-HG19_Broad_variant/Homo_sapiens_assembly19.fasta))
 
 2. The indexed fasta file is generated using the command
 
@@ -205,19 +208,19 @@ Index the sorted file.
 
 The indexing will create a file called bwa_alignment.sorted.bam.bai. Note that you don’t have to specify the name of the index file when running samtools index, it simply appends a .bai suffix to the input BAM file.
 
-## Variant calling, Variant annotation, Variant prioritization and Visualization
+## Variant calling, Annotation, Prioritization and Visualization
 
 **Key Learning Outcomes**
 
-After completing this practical the trainee should be able to:
+* After completing this practical the trainee should be able to:
 
-•Perform the simple NGS data variant calling task against aligned data
+* Perform the simple NGS data variant calling task against aligned data
 
-•Interpret and manipulate the disease-causing variant
+* Interpret and manipulate the disease-causing variant
 
-•Visualize the alignment and variants via a standard genome browser, e.g. IGV browser
+* Visualize the alignment and variants via a standard genome browser, e.g. IGV browser
 
-**Resources You’ll be Using**
+**Resources**
 
 **strelka**
 
@@ -233,13 +236,13 @@ http://software.broadinstitute.org/software/igv/
 
 **Introduction**
 
-Now that we have our alignments sorted, we can quickly determine variation against the reference by scanning through them using a variant caller. There are many options, including samtools mpileup, platypus,Gatk and the Strelks etc.
+Once you have aligned file against the human reference genome, you detected nucleotidie level changes in the raw reads by comparing the reference genome using variant caller tools. There are several best performing tools exist, such as DeepVariant, GATK, samtools and the Strelka etc.
 
-In this tutorial, we'll keep things simple and use Strelka. It has a number of advantages. However, the best reason to use it is that it's very easy to set up and run, and it produces a very well-annotated VCF output that is suitable for immediate downstream filtering.
+In this tutorial, we use Strelka, one the best performing variant caller and memory efficient. It produces a very well-annotated VCF output that is suitable for immediate downstream filtering.
 
 **Variant calls with strelka**
 
-Strelka is a fast and accurate small variant caller optimized for analysis of germline variation in small cohorts and somatic variation in tumor/normal sample pairs. The germline caller employs an efficient tiered haplotype model to improve accuracy and provide read-backed phasing, adaptively selecting between assembly and a faster alignment-based haplotyping approach at each variant locus. The germline caller also analyzes input sequencing data using a mixture-model indel error estimation method to improve robustness to indel noise. The somatic calling model improves on the original Strelka method for liquid and late-stage tumor analysis by accounting for possible tumor cell contamination in the normal sample. A final empirical variant re-scoring step using random forest models trained on various call quality features has been added to both callers to further improve precision.
+Strelka is a fast and accurate variant caller optimized for germline and somatic variants detection. In this tutorial, we used a germline method to detect all variants from the retinoblastoma samples
 
 `python Tools/strelka-2.9.2.centos6_x86_64/bin/configureStrelkaGermlineWorkflow.py --bam Output/bwa_alignment_sorted.bam --reference Reference/hg19.fasta --runDir Output/BWA_strelka`
 
@@ -251,35 +254,54 @@ Strelka is a fast and accurate small variant caller optimized for analysis of ge
 
 ANNOVAR is a rapid, efficient tool to annotate the functional consequences of genetic variation from high-throughput sequencing data. wANNOVAR provides easy and intuitive web-based access to the most popular functionalities of the ANNOVAR software.
 
-Upload your final vcf file (variants.vcf.gz) in wANNOVAR for finding the functional sites of your variants. The output file will be in the form of .csv.
+Here, we use wANNOVAR for the annotation of variants that are generated from strelka tool. First, upload your final vcf file (variants.vcf.gz) from your local computer in wANNOVAR website. The analysis will take a while and the output file will be returned in the form of .csv. Please provide the email ID. You can mention ‘retinoblastoma’ in the phenotype column. 
 
-**Phenolyzer**
+**Variant filtering and prioritization**
 
-Phenolyzer stands for Phenotype Based Gene Analyzer, a tool focusing on discovering genes based on user-specific disease/phenotype terms.
+The output file (.csv) from the wANNOVAR can be best viewed using windows excel. However, here we used linux excel that are from open-source forum. Please enable the  Data>filter option for the excel data. Once the filter option is enabled, you can set the following filter for the variant prioritization. 
 
-**Variant prioritization**
+1.Variants that are present in the functional site are alone kept example Exonic region splice site are kept.
 
-After getting the output file from the wANNOVAR the variants are prioritized based on different strategies such as.
+2.Non-synonymous, frameshift mutation, stop gain and stop loss mutation are alone further filtered
 
-1. Variants that are present in the functional site are alone kept for example Exonic region splice site is kept.
+3.Allelic frequency should be lesser than 0.01 are filtered in the 1000 genome and ExAC database
 
-2. Non-synonymous, frameshift mutation, stop gain and stop-loss mutation are alone further filtered
+4.Among the 3 (polyphen, sift and mutpred) any two program should predict the amino acid substation should be deleterious.
 
-3. Allelic frequency should be lesser than 0.01 are filtered in 1000 genome and ExAC database
+5.CADD score should be higher than 10 for all the variants
 
-4. Among the 3 (polyphen, sift and mutpred) any two program should predict the amino acid substation should be deleterious.
+6.GERP score should be greater than 2.5
 
-5.CADD score should be greater than 10
+After the above filtering step, you may be seeing many variants (Figure 3), which may potentially disease-causing variants. However, we need to prioritize the variants that are associated with the phenotype. In our case the phenotype is Retinoblastoma. The known gene panel for retinoblastoma includes RB1 gene mutation and MYCN copy number changes, both contribute the 80% frequency in the retinoblastoma samples.  
 
-6. Gerp score should be greater than 2.5
+**Phenotype-Type Based Prioritization**
 
-7.Pheolyzer score
+You can several online tools such as phenolyzer, Varlect, exomizer for gene-prioritization based on user-provided phenotype. In this tutorial, you can try out phenolyzer online tool for variant prioritization. 
+Phenolyzer: http://phenolyzer.wglab.org/
 
-Based on this filtering method you can able to identify the mutation in RB1 in chromosome in 13 can be detected to be a deleterious mutation.
+1.Upload your gene set with potential disease-causing variants in phenolyzer site by enabling the gene selection option ‘yes’
 
-**Visualize alignments and variants in IGV**
+2.Enter “Retinoblastoma” in the disease/phenotype box
 
-IGV is a stand-alone genome browser. Please check their website (http://www.broadinstitute.org/igv/) for all the formats that IGV can display. For our visualization purposes, we will use the BAM formats.
+3.keep rest of the option default
+
+4.Submit with your email ID 
+
+**Final Manual Confirmation using IGV**
+
+IGV is a stand-alone genome browser. Please check their website (http://www.broadinstitute. org/igv/) for all the formats that IGV can display. For our visualization purposes we will use the BAM formats.
+
+When uploading a BAM file into the genome browser, the browser will look for the index of the BAM file in the same folder where the BAM files is. The index file should have the same name as the BAM file and the suffix .bai. Finally, to create the index of a BAM file you need to make sure that the file is sorted according to chromosomal coordinates.
+
+Sort alignments according to chromosomal position and store the result in the file with the prefix bwa_alignment.sorted:
+
+`samtools sort bwa_alignment.bam bwa_alignment.sorted.bam
+
+Index the sorted file.
+
+`samtools index bwa_alignment.sorated.bam`
+
+The indexing will create a file called bwa_alignment.sorted.bam.bai. Note that you don’t have to specify the name of the index file when running samtools index, it simply appends a .bai suffix to the input BAM file.
 
 Now we will load the data into the IGV browser for visualization. In order to launch IGV double click on the IGV icon on your Desktop. Ignore any warnings and when it opens you have to load the genome of interest. on the top left of your screen choose from the drop-down menu human hg19. Then in order to load the desire files go to:
 
@@ -289,4 +311,4 @@ On the pop-up window navigate to
 
 `Desktop > Desktop/NGS_Data_Analysis folder and select the file bwa_alignment.sorted.bam`
 
-In order to see the aligned reads and the detected variants from your BAM file, you need to zoom in to a specific region. For example, to look at the gene NMNAT1 in chromosome 1: 10032156- 10032156, type it in the search box. You can able to find a mutation G<A at the gene which is a disease-causing mutation.
+In order to see the aligned reads and the detected variants from your BAM file, you need to zoom in to a specific region. For example, to look at the gene RB1 in chromosome 13
