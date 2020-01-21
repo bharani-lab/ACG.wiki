@@ -171,7 +171,7 @@ Open the Terminal.
 
 1. First, go to the right folder, where the data are stored
 
-`cd Desktop/NGS_Data_Analysis`
+`cd  Documents/ACG_workshop`
 
 > The trimmed raw reads can be used for alignments and further steps
 
@@ -191,7 +191,7 @@ You already know that there are a number of competing tools for short read align
 
 Now the genome is indexed, we can move on to the actual alignment. The first argument for BWA is the base name of the index for the genome to be searched; in our case this is Homo_sapiens_assembly. We also want to make sure that the output is in SAM format using .sam at the end of the output file name parameter. The last argument is the name of the FASTQ file (SRR098401_trimmed).
 
-`bwa mem Reference/hg19.fasta Data/L001_R1.fastq Data/L001_R2.fastq > Output/bwa_alignment.sam`
+`bwa mem Reference/hg19.fasta Data/L001_R1.fastq Data/L001_R2.fastq > bwa_alignment.sam`
 
 (The above command results in the alignment in SAM format and stores them in the file bwa_alignment.sam)
 
@@ -205,13 +205,16 @@ Convert SAM to BAM using samtools view and store the output in the file bwa_alig
 
 Sort alignments according to chromosomal position and store the result in the file with the prefix bwa_alignment.sorted:
 
-`samtools sort Output/bwa_alignment.bam -o Output/bwa_alignment_sorted.bam`
+`samtools view -bS bwa_alignment.sam -o bwa_alignment.bam`
 
 Index the sorted file.
 
-`samtools index Output/bwa_alignment_sorted.bam`
+`samtools index bwa_alignment.bam -o bwa_alignment_sorted.bam`
 
 The indexing will create a file called bwa_alignment.sorted.bam.bai. Note that you don’t have to specify the name of the index file when running samtools index, it simply appends a .bai suffix to the input BAM file.
+
+`samtools index bwa_alignment.sorted.bam`
+
 
 ## Variant calling, Annotation, Prioritization and Visualization
 
@@ -249,9 +252,9 @@ In this tutorial, we use Strelka, one the best performing variant caller and mem
 
 Strelka is a fast and accurate variant caller optimized for germline and somatic variants detection. In this tutorial, we used a germline method to detect all variants from the retinoblastoma samples
 
-`python Tools/strelka-2.9.2.centos6_x86_64/bin/configureStrelkaGermlineWorkflow.py --bam Output/bwa_alignment_sorted.bam --reference Reference/hg19.fasta --runDir Output/BWA_strelka`
+`python Tools/strelka-2.9.2.centos6_x86_64/bin/configureStrelkaGermlineWorkflow.py --bam bwa_alignment.sorted.bam --reference Reference/hg19.fasta --runDir BWA_strelka`
 
-`python Output/BWA_strelka/runWorkflow.py -m local -j 10`
+`python BWA_strelka/runWorkflow.py -m local -j 10`
 
 (--bam indicates the bam file ; --reference indicates the Reference file;  --runDir Indicated the run directory -j indicates the total number of CPU cores -m indicated the cluster node)
 
