@@ -92,7 +92,12 @@ To investigate sequence data quality, we will demonstrate tools called FastQC an
   
    `firefox SRR098401_fastq.html `
 
-The report file will have a Basic Statistics table and various graphs and tables for different quality statistics.  E.g.: A Phred quality score (or Q-score) expresses an error probability. In particular, it serves as a convenient and compact way to communicate very small error probabilities. The probability that base A is wrong (P (∼ A)) is expressed by a quality score, Q(A), 
+The report file will have a Basic Statistics table and various graphs and tables for different quality statistics.  E.g.:
+![Picture1](https://user-images.githubusercontent.com/35055033/72783147-bd0a3d00-3c4b-11ea-924e-b10daecaf1b1.png)
+
+![Picture2](https://user-images.githubusercontent.com/35055033/72783148-bd0a3d00-3c4b-11ea-8ce7-b37ef6f0b140.png)
+
+ A Phred quality score (or Q-score) expresses an error probability. In particular, it serves as a convenient and compact way to communicate very small error probabilities. The probability that base A is wrong (P (∼ A)) is expressed by a quality score, Q(A), 
 according to the relationship: 
 
 `Q(A) = −10log10(P (∼ A))`
@@ -258,13 +263,13 @@ Here, we use wANNOVAR for the annotation of variants that are generated from str
 
 **Variant filtering and prioritization**
 
-The output file (.csv) from the wANNOVAR can be best viewed using windows excel. However, here we used linux excel that are from open-source forum. Please enable the  Data>filter option for the excel data. Once the filter option is enabled, you can set the following filter for the variant prioritization. 
+The output file (.csv) from the wANNOVAR can be best viewed using windows excel. However, here we used Linux excel that are from the open-source forum. Please enable the  Data>filter option for the excel data. Once the filter option is enabled, you can set the following filter for the variant prioritization. 
 
-1.Variants that are present in the functional site are alone kept example Exonic region splice site are kept.
+1. Variants that are present in the functional site are alone kept for example Exonic region splice site is kept.
 
-2.Non-synonymous, frameshift mutation, stop gain and stop loss mutation are alone further filtered
+2. Non-synonymous, frameshift mutation, stop gain and stop-loss mutation are alone further filtered
 
-3.Allelic frequency should be lesser than 0.01 are filtered in the 1000 genome and ExAC database
+3. Allelic frequency should be lesser than 0.01 are filtered in the 1000 genome and ExAC database
 
 4.Among the 3 (polyphen, sift and mutpred) any two program should predict the amino acid substation should be deleterious.
 
@@ -272,14 +277,15 @@ The output file (.csv) from the wANNOVAR can be best viewed using windows excel.
 
 6.GERP score should be greater than 2.5
 
-After the above filtering step, you may be seeing many variants (Figure 3), which may potentially disease-causing variants. However, we need to prioritize the variants that are associated with the phenotype. In our case the phenotype is Retinoblastoma. The known gene panel for retinoblastoma includes RB1 gene mutation and MYCN copy number changes, both contribute the 80% frequency in the retinoblastoma samples.  
+After the above filtering step, you may be seeing many variants (Figure 3), which may potentially disease-causing variants. However, we need to prioritize the variants that are associated with the phenotype. In our case the phenotype is Retinoblastoma. The known gene panel for retinoblastoma includes RB1 gene mutation and MYCN copy number changes, both contribute the 80% frequency in the retinoblastoma samples.
+ ![Picture5](https://user-images.githubusercontent.com/35055033/72783150-bda2d380-3c4b-11ea-813a-77b5124062ac.png)
 
 **Phenotype-Type Based Prioritization**
 
-You can several online tools such as phenolyzer, Varlect, exomizer for gene-prioritization based on user-provided phenotype. In this tutorial, you can try out phenolyzer online tool for variant prioritization. 
+You can several online tools such as phenolyzer, Varlect, exomizer for gene-prioritization based on user-provided phenotype. In this tutorial, you can try out phenolyzer online tools for variant prioritization. 
 Phenolyzer: http://phenolyzer.wglab.org/
 
-1.Upload your gene set with potential disease-causing variants in phenolyzer site by enabling the gene selection option ‘yes’
+1. Upload your gene set with potential disease-causing variants in phenolyzer site by enabling the gene selection option ‘yes’
 
 2.Enter “Retinoblastoma” in the disease/phenotype box
 
@@ -289,7 +295,7 @@ Phenolyzer: http://phenolyzer.wglab.org/
 
 **Final Manual Confirmation using IGV**
 
-IGV is a stand-alone genome browser. Please check their website (http://www.broadinstitute. org/igv/) for all the formats that IGV can display. For our visualization purposes we will use the BAM formats.
+IGV is a stand-alone genome browser. Please check their website (http://www.broadinstitute. org/igv/) for all the formats that IGV can display. For our visualization purposes, we will use the BAM formats.
 
 When uploading a BAM file into the genome browser, the browser will look for the index of the BAM file in the same folder where the BAM files is. The index file should have the same name as the BAM file and the suffix .bai. Finally, to create the index of a BAM file you need to make sure that the file is sorted according to chromosomal coordinates.
 
@@ -312,3 +318,4 @@ On the pop-up window navigate to
 `Desktop > Desktop/NGS_Data_Analysis folder and select the file bwa_alignment.sorted.bam`
 
 In order to see the aligned reads and the detected variants from your BAM file, you need to zoom in to a specific region. For example, to look at the gene RB1 in chromosome 13
+![Picture6](https://user-images.githubusercontent.com/35055033/72783151-bda2d380-3c4b-11ea-8ad8-1fb7f8e14fa8.png)
